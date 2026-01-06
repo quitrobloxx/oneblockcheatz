@@ -1,0 +1,27 @@
+getgenv().AutoMoney = true
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local MagnetRemote = ReplicatedStorage:WaitForChild("Tutorial_MagnetActivated")
+local PickupRemote = ReplicatedStorage:WaitForChild("RequestLootPickup")
+
+spawn(function()
+    while AutoMoney do
+        pcall(function()
+            MagnetRemote:FireServer()
+        end)
+
+        local spamDuration = 1
+        local startTime = tick()
+        while tick() - startTime < spamDuration and AutoMoney do
+            for _, block in ipairs(workspace:GetChildren()) do
+                if block.Name == "OakLogDROP" then
+                    pcall(function()
+                        PickupRemote:InvokeServer(block)
+                    end)
+                end
+            end
+            task.wait()
+        end
+        task.wait()
+    end
+end)
